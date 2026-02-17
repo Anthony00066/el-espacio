@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telescopio Virtual – Planetas y Estrellas</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #0b1a2a, #000);
+    color:#fff;
+    text-align:center;
+}
+
+h1{
+    margin-top:20px;
+    letter-spacing:2px;
+}
+
+p{
+    color:#ccc;
+}
+
+.space{
+    position:relative;
+    width:100%;
+    height:65vh;
+    background-image:url("https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3");
+    background-size:cover;
+    background-position:center;
+    overflow:hidden;
+}
+
+/* Vista del telescopio */
+.telescope{
+    position:absolute;
+    width:320px;
+    height:320px;
+    border-radius:50%;
+    border:4px solid #00eaff;
+    box-shadow:0 0 25px #00eaff;
+    overflow:hidden;
+    left:50%;
+    top:50%;
+    transform:translate(-50%, -50%);
+    cursor:move;
+}
+
+.telescope img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transform:scale(1);
+    transition:transform 0.2s ease;
+}
+
+/* Controles */
+.controls{
+    margin:20px;
+}
+
+select, input[type="range"]{
+    padding:8px;
+    margin:10px;
+    width:260px;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+    color:#9adfff;
+}
+
+footer{
+    margin-bottom:15px;
+    font-size:14px;
+    color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Telescopio Virtual</h1>
+<p>Observa planetas y estrellas ajustando el zoom y el objetivo</p>
+
+   <a href="pag02.html">
+    <button class="space-btn">Atras</button>
+        <a href="index01.html">
+    <button class="space-btn">Página Principal</button>
+
+</a>
+<div class="space" id="space">
+    <div class="telescope" id="telescope">
+        <img id="objectImage" 
+        src="https://upload.wikimedia.org/wikipedia/commons/e/e1/FullMoon2010.jpg" 
+        alt="Objeto astronómico">
+    </div>
+</div>
+
+<div class="controls">
+    <label>Seleccionar objeto</label>
+    <select id="objectSelect">
+        <option value="moon">🌕 Luna</option>
+        <option value="mars">🔴 Marte</option>
+        <option value="jupiter">🟠 Júpiter</option>
+        <option value="saturn">🪐 Saturno</option>
+    </select>
+
+    <label>Zoom del telescopio</label>
+    <input type="range" id="zoom" min="1" max="3" step="0.1" value="1">
+</div>
+
+
+<script>
+const telescope = document.getElementById("telescope");
+const image = document.getElementById("objectImage");
+const zoom = document.getElementById("zoom");
+const select = document.getElementById("objectSelect");
+
+// Imágenes de planetas y estrellas
+const objects = {
+    moon: "https://upload.wikimedia.org/wikipedia/commons/e/e1/FullMoon2010.jpg",
+    mars: "https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg",
+    jupiter: "https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg",
+    saturn: "https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg",
+};
+
+// Cambiar objeto
+select.addEventListener("change", () => {
+    image.src = objects[select.value];
+});
+
+// Zoom
+zoom.addEventListener("input", () => {
+    image.style.transform = `scale(${zoom.value})`;
+});
+
+// Mover telescopio
+let dragging = false, offsetX, offsetY;
+
+telescope.addEventListener("mousedown", e => {
+    dragging = true;
+    offsetX = e.offsetX;
+    offsetY = e.offsetY;
+});
+
+document.addEventListener("mouseup", () => dragging = false);
+
+document.addEventListener("mousemove", e => {
+    if(!dragging) return;
+    telescope.style.left = e.pageX - offsetX + "px";
+    telescope.style.top = e.pageY - offsetY + "px";
+});
+</script>
+
+</body>
+</html>

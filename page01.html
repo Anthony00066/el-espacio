@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telescopios</title>
+
+<style>
+/* ================== BASE ================== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body{
+    background: radial-gradient(circle at top, #0b1d3a, #000);
+    color:#e6f1ff;
+    overflow-x:hidden;
+}
+
+/* ================== FONDO ESTRELLAS ================== */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+        radial-gradient(1px 1px at 20% 30%, white, transparent),
+        radial-gradient(1px 1px at 80% 70%, white, transparent),
+        radial-gradient(1px 1px at 50% 10%, white, transparent),
+        radial-gradient(1px 1px at 10% 80%, white, transparent);
+    background-size:300px 300px;
+    opacity:0.4;
+    z-index:-1;
+}
+
+/* ================== HERO ================== */
+header{
+    height:100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.9)),
+        url("https://upload.wikimedia.org/wikipedia/commons/6/60/Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg")
+        center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+header h1{
+    font-size:3.5rem;
+    color:#4dd0ff;
+    text-shadow:0 0 20px rgba(77,208,255,0.6);
+}
+
+header p{
+    font-size:1.4rem;
+    margin-top:20px;
+    max-width:700px;
+}
+
+/* ================== NAV ================== */
+nav{
+    position:sticky;
+    top:0;
+    background:rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    padding:15px;
+    text-align:center;
+    z-index:10;
+}
+
+nav a{
+    color:#4dd0ff;
+    margin:0 15px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:white;
+    text-shadow:0 0 10px #4dd0ff;
+}
+
+/* ================== SECCIONES ================== */
+section{
+    padding:100px 12%;
+}
+
+section h2{
+    font-size:2.4rem;
+    color:#4dd0ff;
+    margin-bottom:25px;
+}
+
+section p{
+    font-size:1.1rem;
+    line-height:1.8;
+    max-width:800px;
+}
+
+/* ================== TARJETAS ================== */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:30px;
+    margin-top:40px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border:1px solid rgba(77,208,255,0.3);
+    border-radius:16px;
+    padding:30px;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 0 25px rgba(77,208,255,0.4);
+}
+
+.card h3{
+    color:#4dd0ff;
+    margin-bottom:15px;
+}
+
+/* ================== INFRARROJO ================== */
+.infra{
+    background:
+        linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.95)),
+        url("https://upload.wikimedia.org/wikipedia/commons/3/3f/Orion_Nebula_IR.jpg")
+        center/cover no-repeat;
+}
+
+/* ================== FOOTER ================== */
+footer{
+    background:black;
+    text-align:center;
+    padding:30px;
+    font-size:0.9rem;
+    color:#9aa7b1;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>El Telescopio</h1>
+        <p>
+           El Telescopio capta la luz del universo para revelar 
+           el nacimiento de estrellas y planetas.
+        </p>
+    </div>
+</header>
+<nav>
+    <a href="pag02.html">Siguiente</a>
+    <a href="index01.html">Atras</a>
+</nav>
+
+
+
+<section id="nubes">
+    <h2>Telescopio</h2>
+    <p>
+     Un telescopio es un instrumento óptico
+ que sirve para observar objetos lejanos, especialmente astros como estrellas, planetas, la Luna y galaxias.
+    </p>
+</section>
+
+<section id="formacion">
+    <h2>Funcionamiento del telescopio</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>🔭 Captación de luz</h3>
+            <p>El telescopio recoge la luz de objetos lejanos como estrellas y planetas.</p>
+        </div>
+        <div class="card">
+            <h3>🔍 Ampliación</h3>
+            <p>Las lentes o espejos concentran la luz para aumentar el tamaño y el detalle de la imagen.</p>
+        </div>
+        <div class="card">
+            <h3>🌌 Observación</h3>
+            <p>Permite estudiar el espacio y detectar fenómenos invisibles al ojo humano.</p>
+        </div>
+    </div>
+</section>
+
+<section id="tecnologia">
+    <h2>🔭 Instrumentos ópticos</h2>
+    <p>
+      Los telescopios utilizan lentes o espejos para captar y dirigir la luz de objetos lejanos.  
+    </p>
+</section>
+
+<section id="infrarrojo" class="infra">
+    <h2>🔍 Sistema de enfoque</h2>
+    <p>
+   Permiten ajustar la imagen para obtener mayor claridad y nitidez en la observación.
+
+
+   <section id="infrarrojo" class="infra">
+
+    </p>
+</section>
+
+    <h2>🌌 Observación astronómica</h2>
+<p> El estudio de planetas, estrellas y otros cuerpos celestes desde la Tierra.</p>
+</section>
+    <a href="pag02.html">Nubes</a>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparación Astronómica – Telescopio</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #0b1a2a, #000);
+    color: #ffffff;
+    text-align: center;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h1 {
+    letter-spacing: 2px;
+}
+
+p {
+    color: #cccccc;
+}
+
+.compare-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 40px auto;
+    overflow: hidden;
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+}
+
+.compare-container img {
+    width: 100%;
+    display: block;
+}
+
+.infrared {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    overflow: hidden;
+}
+
+.slider {
+    width: 100%;
+    margin-top: 30px;
+}
+
+footer {
+    margin-top: 40px;
+    font-size: 14px;
+    color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Telescopio y Observación Astronómica</h1>
+    <p>Comparación entre luz visible e infrarroja usando imágenes astronómicas.</p>
+    <a href="pag03.html">
+    <button class="space-btn">Siguiente</button>
+        <a href="page01.html">
+    <button class="space-btn">Atras</button>
+
+</a>
+
+
+    <div class="compare-container">
+        <!-- Imagen visible -->
+        <img src="img1.png" alt="Nebulosa visible">
+
+        <!-- Imagen infrarroja -->
+        <div class="infrared" id="infrared">
+            <img src="img2.png" alt="Nebulosa infrarroja">
+        </div>
+    </div>
+
+    <input type="range" min="0" max="100" value="50" class="slider" id="slider">
+
+    
+</div>
+
+<script>
+const slider = document.getElementById("slider");
+const infrared = document.getElementById("infrared");
+
+slider.addEventListener("input", () => {
+    infrared.style.width = slider.value + "%";
+});
+</script>
+
+</body>
+</html>
